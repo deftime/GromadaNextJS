@@ -10,6 +10,7 @@ import homeLogo from '@/assets/home.svg';
 import formLogo from '@/assets/form.svg';
 import panelLogo from '@/assets/dashboard.svg';
 import teamLogo from '@/assets/team.svg';
+import serviceLogo from '@/assets/services.svg';
 import '@/styles/admin/general.scss';
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function Layout({ children }: { children: ReactNode}) {
           <div className="sidebar">
             <NavElem title="Panel" href="/admin" icon={panelLogo.src} />
             <NavElem title="Team" href="/admin/team" icon={teamLogo.src} />
+            <NavElem title="Services" href="/admin/services" icon={serviceLogo.src} />
             <NavElem title="Feedback Form" href="/admin/feedback-form" icon={formLogo.src} />
           </div>
           <div className="page-zone">

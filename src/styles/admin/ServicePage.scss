@@ -1,0 +1,15 @@
+@use '../variables' as *;
+
+.admin-list.service-page {
+  .admin-item {
+    .option:nth-child(2),
+    .option:nth-child(3) {
+      flex-shrink: 0;
+      text-align: center;
+      width: vw(50);
+    }
+    .option:nth-child(3) {
+      font-size: vw(15);
+    }
+  }
+}

@@ -35,7 +35,7 @@ export default async function Team() {
           <Link href="/admin/team/new" className="btn-admin">Add new member</Link>
         </>
       ) : (
-          <div className="admin-no-data">No feedbacks items</div>
+          <div className="admin-no-data">No teams items</div>
       )}
     </div>
   )

@@ -21,3 +21,33 @@ export interface TeamMemberType {
   order: number;
   active: boolean;
 }
+
+export interface ServiceType {
+  id: string;
+  alias: string;
+  title: string;
+  sub: string;
+  desc: string;
+  descList: string;
+  imgBg: {
+    url: string;
+    storage: string;
+  };
+  imgIcon: {
+    url: string;
+    storage: string;
+  };
+  features?: {
+    [key: string]: string;
+  };
+  activities?: {
+    [key: string]: {
+      category: string;
+      title: string;
+      text: string;
+      isPopuped: boolean;
+    };
+  };
+  order: number;
+  active: boolean;
+}
