@@ -32,7 +32,7 @@ export default async function Services() {
       {readyData.length > 0 ? (
         <>
           {readyData.map((item, index) => (
-            <Item key={item.id} num={index + 1} title={item.title} href={`services/${item.id}`} id={item.id} isDisabled={!item.active}
+            <Item key={item.id} num={index + 1} title={item.title} href={`services/${item.id}/?alias=${item.alias}`} id={item.id} isDisabled={!item.active}
                   options={[item.alias, item.order.toString(), item.active ? '✔' : '✖',]}/>
           ))}
           <Link href="/admin/services/new" className="btn-admin">Add new Service</Link>

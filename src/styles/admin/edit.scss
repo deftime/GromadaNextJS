@@ -147,6 +147,12 @@
 }
 
 .pic-block {
+  .pic-title {
+    font-size: vw(12);
+    line-height: vw(16);
+    font-weight: 500;
+    margin-bottom: vw(3);
+  }
   .view {
     @extend %flexCenter;
     height: vw(200);
@@ -226,5 +232,16 @@
   .data-side {
     flex-grow: 1;
     padding: 0 0 0 vw(15);
+  }
+}
+
+.single-picture-layout {
+  .pic-top {
+    display: flex;
+    align-items: flex-start;
+    gap: vw(20);
+    margin-bottom: vw(20);
+    padding-bottom: vw(20);
+    border-bottom: 2px solid $brandBlack;
   }
 }

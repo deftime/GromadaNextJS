@@ -25,6 +25,8 @@ export interface TeamMemberType {
 export interface ServiceType {
   id: string;
   alias: string;
+  order: number;
+  active: boolean;
   title: string;
   sub: string;
   desc: string;
@@ -48,6 +50,4 @@ export interface ServiceType {
       isPopuped: boolean;
     };
   };
-  order: number;
-  active: boolean;
 }

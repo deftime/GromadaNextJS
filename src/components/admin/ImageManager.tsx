@@ -7,6 +7,7 @@ import { Msg } from "@/components/admin/Msg";
 import clsx from "clsx";
 
 type ImageManagerProps = {
+  title?: string,
   imgUrl: string,
   refTemplate: string,
   refString?: string,
@@ -21,8 +22,9 @@ type ErrorsMsgType = {
 // Отдельный UI-компонент админки, который отвечает чисто за Добавление/Обновление/Удаление картинок в Storage
 // Получает данные текущей картинки или ее отсутсвие.
 // Выполняет переданную функцию после успешного действия.
+// НЕ имеет своих стилей, связан с общими стилистическими елементами админки.
 
-export function ImageManager({ imgUrl, refString, refTemplate, onSuccess }: ImageManagerProps) {
+export function ImageManager({ title, imgUrl, refString, refTemplate, onSuccess }: ImageManagerProps) {
   const imgRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
   const [msg, setMsg] = useState<ErrorsMsgType>(null);
@@ -88,6 +90,7 @@ export function ImageManager({ imgUrl, refString, refTemplate, onSuccess }: Imag
 
   return (
     <div className={clsx("pic-block", isPending && 'loading')}>
+      {title && <div className="pic-title">{title}</div>}
       <div className="view">
         {imgUrl && <img src={imgUrl} alt="image preview"/>}
       </div>
