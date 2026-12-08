@@ -1,4 +1,4 @@
-import { FeedbackType, TeamMemberType } from "@/types/firebase-data";
+import { FeedbackType, ServiceType, TeamMemberType } from "@/types/firebase-data";
 
 // Конструктор-класс, который создает объект Фидбека
 export class FeObject implements FeedbackType {
@@ -33,7 +33,7 @@ export class FeObject implements FeedbackType {
 }
 
 // Конструктор-класс, который создает объект Тиммейта
-export class MemberObject implements TeamMemberType{
+export class MemberObject implements TeamMemberType {
   name: string;
   status: string;
   desc: string;
@@ -55,6 +55,83 @@ export class MemberObject implements TeamMemberType{
     };
     this.order = order;
     this.active = active;
+  }
+
+  private genId() {
+    return `${Math.floor(Math.random() * 100000)}`;
+  }
+
+}
+
+// Конструктор-класс, который создает объект Услуги
+export class ServiceObject implements ServiceType {
+  title: string;
+  sub: string;
+  desc: string;
+  descList: string;
+  imgBg: {
+    url: string;
+    storage: string;
+  };
+  imgIcon: {
+    url: string;
+    storage: string;
+  };
+  alias: string;
+  order: number;
+  active: boolean;
+  features?: {
+    [key: string]: string;
+  };
+  activities?: {
+    [key: string]: {
+      category: string;
+      title: string;
+      text: string;
+      isPopuped: boolean;
+    };
+  }
+  readonly id: string = this.genId();
+
+  constructor(title: string,
+              sub: string,
+              desc: string,
+              descList: string,
+              bgUrl: string,
+              bgRef: string,
+              iconUrl: string,
+              iconRef: string,
+              alias: string,
+              order: number,
+              active: boolean,
+              features: {
+                [key: string]: string;
+              } | undefined,
+              activities: {
+                [key: string]: {
+                  category: string;
+                  title: string;
+                  text: string;
+                  isPopuped: boolean;
+                }
+              } | undefined) {
+    this.title = title;
+    this.sub = sub;
+    this.desc = desc;
+    this.descList = descList;
+    this.imgBg = {
+      url: bgUrl,
+      storage: bgRef,
+    };
+    this.imgIcon = {
+      url: iconUrl,
+      storage: iconRef,
+    }
+    this.alias = alias;
+    this.order = order;
+    this.active = active;
+    if (features) this.features = features;
+    if (activities) this.activities = activities;
   }
 
   private genId() {

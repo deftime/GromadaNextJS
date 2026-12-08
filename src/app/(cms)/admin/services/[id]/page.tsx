@@ -1,14 +1,34 @@
 'use client'
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
 import clsx from "clsx";
 
 import { ServiceType } from "@/types/firebase-data";
+import { ServiceObject } from "@/types/classes";
+import { getService, createService, updateService, deleteService } from "@/actions/services";
+
 import { ImageManager } from "@/components/admin/ImageManager";
 import { SkeletonEdit } from "@/components/admin/Skeletons";
-import '@/styles/admin/edit.scss';
 import { Msg } from "@/components/admin/Msg";
+import '@/styles/admin/edit.scss';
+
+// TODO: Заблокировать смену алиаса, указываем его ТОЛЬКО при создании Услуги
+// TODO: Создать кнопки Переход на Услугу и Генерация алиаса
+
+type FormDataType = {
+  alias: string;
+  order: number;
+  active: boolean;
+  title: string;
+  sub: string;
+  desc: string;
+  descList: string;
+
+  // + features & activities
+
+}
 
 type ErrorsMsgType = {
   text: string;
@@ -18,12 +38,28 @@ type ErrorsMsgType = {
 export default function ServiceEdit() {
   const router = useRouter();
   const { id } = useParams<{id: string}>();
+  const params = useSearchParams();
   const [item, setItem] = useState<ServiceType | null>(null);
   const [msg, setMsg] = useState<ErrorsMsgType>(null);
+  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<FormDataType>({
+    defaultValues: {
+      alias: '',
+      order: 0,
+      active: true,
+      title: '',
+      sub: '',
+      desc: '',
+      descList: '',
+
+      // + features & activities
+
+    }
+  });
 
   // Один раз получаем данные Итема или открываем пустую форму нового Итема
   useEffect(()=> {
     let ignore = false;
+    const alias = params.get('alias');
 
     if (id === 'new') {
       setItem({
@@ -47,18 +83,105 @@ export default function ServiceEdit() {
       return;
     }
 
+    alias && getService(alias).then(result => {
+      if (result.data && !ignore) {
+        setItem(result.data);
+        reset({
+          alias: alias,
+          order: result.data.order,
+          active: result.data.active,
+          title: result.data.title,
+          sub: result.data.sub,
+          desc: result.data.desc,
+          descList: result.data.descList,
+
+          // + features & activities
+
+        })
+      } else if (!ignore) {
+        setMsg({ text: 'Error get data. No data available!', status: 'error' });
+      }
+    }).catch (error => {
+      console.error(error);
+    })
+
     return () => {
       ignore = true;
     }
 
   }, [id])
 
+  const onSaveCreate = async (formData: FormDataType) => {
+    if (!item) return;
+    if (id === 'new') {
+
+      // + features & activities
+      // Проверяем заполнение features & activities и правильно передаем их в конструктор
+      // ВАРИАНТ - не делать их опциональными в базе, а создавать всегда, но если нет - пустые строки
+
+      const sr = new ServiceObject(formData.title, formData.sub, formData.desc, formData.descList, item.imgBg.url, item.imgBg.storage, item.imgIcon.url, item.imgIcon.storage, formData.alias, formData.order, formData.active, undefined, undefined);
+      try {
+        const { error, success } = await createService({...sr});
+        if (success) {
+          setMsg({ text: success, status: 'success' });
+          router.push(`/admin/services`);
+        } else if (error) {
+          setMsg({ text: error, status: 'error' });
+        }
+      } catch (error) {
+        setMsg({ text: 'Error save data! Wrong data or connection failed.', status: 'error' });
+        console.log(error);
+      }
+
+    } else {
+
+      try {
+        const { success, error } = await updateService({
+          title: formData.title,
+          sub: formData.sub,
+          desc: formData.desc,
+          descList: formData.descList,
+          id: id,
+          alias: formData.alias,
+          order: formData.order,
+          active: formData.active,
+          imgBg: {
+            url: item.imgBg.url,
+            storage: item.imgBg.storage,
+          },
+          imgIcon: {
+            url: item.imgIcon.url,
+            storage: item.imgIcon.storage,
+          }
+
+          // + features & activities
+
+        });
+        if (success) {
+          setMsg({ text: success, status: 'success' });
+        } else if (error) {
+          setMsg({ text: error, status: 'error' });
+        }
+      } catch (error) {
+        setMsg({ text: 'Error save data! Wrong data or connection failed.', status: 'error' });
+        console.log(error);
+      }
+
+    }
+  }
+
   const handlerDelete = () => {
     if (!confirm('Are you sure, that you want to DELETE this service?')) return;
+
+    // DELETE item + DELETE images
+
   }
 
   const handlerClose = () => {
     router.push('/admin/services');
+
+    // + check LOADED images
+
   }
 
   // TODO: попробовать переделать под единую функцию - проверяем строку рефа и смотрим там icons
@@ -75,7 +198,7 @@ export default function ServiceEdit() {
 
   return (
     item ? (
-      <div className={clsx("admin-edit", /* {'loading': isSubmitting || isImgPending} */)}>
+      <div className={clsx("admin-edit", {'loading': isSubmitting})}>
         <div className="params-flex">
           <div className="param-block">
             <span>ID: </span>
@@ -90,7 +213,7 @@ export default function ServiceEdit() {
             <span>/services/{item.alias}</span>
           </div>
         </div>
-        <form action="#">
+        <form action="#" onSubmit={handleSubmit(onSaveCreate)}>
           <div className="single-picture-layout">
             <div className="pic-top">
               <ImageManager title={'Page background:'} imgUrl={item.imgBg.url} refTemplate={'images/serviceBg'} refString={item.imgBg.storage} onSuccess={onBgUpdate} />
@@ -98,15 +221,15 @@ export default function ServiceEdit() {
               <div className="core-side">
                 <div className="edit-block">
                   <span>Alias:</span>
-                  <input type="text" />
+                  <input type="text" {...register('alias')} />
                 </div>
                 <div className="edit-block">
                   <span>Order:</span>
-                  <input type="number" min={1} max={100} />
+                  <input type="number" min={1} max={100} {...register('order')} />
                 </div>
                 <div className="edit-block checkbox">
                   <label>
-                    <input type="checkbox" />
+                    <input type="checkbox" {...register('active')} />
                     <span className="box"></span>
                     <span className="label">Active</span>
                   </label>
@@ -116,19 +239,19 @@ export default function ServiceEdit() {
             <div className="data-bot">
               <div className="edit-block">
                 <span>Title:</span>
-                <input type="text" />
+                <input type="text" {...register('title')} />
               </div>
               <div className="edit-block">
                 <span>Short sub-title:</span>
-                <input type="text" />
+                <input type="text" {...register('sub')} />
               </div>
               <div className="edit-block">
                 <span>Description:</span>
-                <textarea />
+                <textarea {...register('desc')} />
               </div>
               <div className="edit-block">
                 <span>Short description for list:</span>
-                <textarea />
+                <textarea {...register('descList')} />
               </div>
             </div>
             <div className="edit-block btns">

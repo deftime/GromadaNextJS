@@ -8,9 +8,6 @@ import { sortByOrder } from "@/utils/sortByOrder";
 import { Item } from "@/components/admin/Item";
 import '@/styles/admin/ServicePage.scss';
 
-// TODO:
-// Заблокировать смену алиаса, указываем его ТОЛЬКО при создании Услуги
-
 export default async function Services() {
   await verifySession();
   const snapshot = await dbServer.ref('Services').once('value');
