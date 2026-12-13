@@ -51,7 +51,7 @@ export async function createService(data: ServiceType) {
 
 export async function deleteService(alias: string) {
   await verifySession();
-  const dbRef = dbServer.ref(`Service/${alias}`);
+  const dbRef = dbServer.ref(`Services/${alias}`);
 
   const snapshot = await dbRef.once('value');
   if (!snapshot.exists()) {

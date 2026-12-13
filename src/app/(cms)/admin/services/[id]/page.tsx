@@ -1,21 +1,21 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
 
+import { deleteObject, ref } from "firebase/storage";
+import { storage } from "@/api/firebase-client";
 import { ServiceType } from "@/types/firebase-data";
 import { ServiceObject } from "@/types/classes";
+import { latinFromCyr } from "@/utils/latinFromCyr";
 import { getService, createService, updateService, deleteService } from "@/actions/services";
 
 import { ImageManager } from "@/components/admin/ImageManager";
 import { SkeletonEdit } from "@/components/admin/Skeletons";
 import { Msg } from "@/components/admin/Msg";
 import '@/styles/admin/edit.scss';
-
-// TODO: Заблокировать смену алиаса, указываем его ТОЛЬКО при создании Услуги
-// TODO: Создать кнопки Переход на Услугу и Генерация алиаса
 
 type FormDataType = {
   alias: string;
@@ -37,8 +37,9 @@ type ErrorsMsgType = {
 
 export default function ServiceEdit() {
   const router = useRouter();
-  const { id } = useParams<{id: string}>();
-  const params = useSearchParams();
+  const { id } = useParams<{id: string}>(); // Берем ID из URL
+  const params = useSearchParams(); // Берем алиас из параметров URL
+  const [ isImgPending, startTransition ] = useTransition();
   const [item, setItem] = useState<ServiceType | null>(null);
   const [msg, setMsg] = useState<ErrorsMsgType>(null);
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<FormDataType>({
@@ -119,7 +120,10 @@ export default function ServiceEdit() {
       // Проверяем заполнение features & activities и правильно передаем их в конструктор
       // ВАРИАНТ - не делать их опциональными в базе, а создавать всегда, но если нет - пустые строки
 
-      const sr = new ServiceObject(formData.title, formData.sub, formData.desc, formData.descList, item.imgBg.url, item.imgBg.storage, item.imgIcon.url, item.imgIcon.storage, formData.alias, formData.order, formData.active, undefined, undefined);
+      // Если мы сами не вписали алиас вручную - генерируем его из заголовка
+      let alias = formData.alias.trim() === '' ? latinFromCyr(formData.title) : formData.alias;
+
+      const sr = new ServiceObject(formData.title, formData.sub, formData.desc, formData.descList, item.imgBg.url, item.imgBg.storage, item.imgIcon.url, item.imgIcon.storage, alias, formData.order, formData.active, undefined, undefined);
       try {
         const { error, success } = await createService({...sr});
         if (success) {
@@ -170,10 +174,31 @@ export default function ServiceEdit() {
     }
   }
 
-  const handlerDelete = () => {
+  const handlerDelete = async () => {
+    if (!item) return;
     if (!confirm('Are you sure, that you want to DELETE this service?')) return;
 
-    // DELETE item + DELETE images
+    startTransition(async () => {
+      try {
+        if (item.imgBg.storage) {
+          const picRef = ref(storage, item.imgBg.storage);
+          await deleteObject(picRef);
+        }
+        if (item.imgIcon.storage) {
+          const picRef = ref(storage, item.imgIcon.storage);
+          await deleteObject(picRef);
+        }
+        const result = await deleteService(item.alias);
+        if (result && result.error) {
+          setMsg({ text: result.error, status: 'error' });
+        } else {
+          setMsg({ text: 'Service deleted!', status: 'success' });
+          router.push('/admin/services');
+        }
+      } catch {
+        setMsg({ text: 'Delete failed! General connection error.', status: 'error' });
+      }
+    })
 
   }
 
@@ -198,7 +223,7 @@ export default function ServiceEdit() {
 
   return (
     item ? (
-      <div className={clsx("admin-edit", {'loading': isSubmitting})}>
+      <div className={clsx("admin-edit", {'loading': isSubmitting || isImgPending})}>
         <div className="params-flex">
           <div className="param-block">
             <span>ID: </span>
@@ -211,6 +236,7 @@ export default function ServiceEdit() {
           <div className="param-block">
             <span>URL: </span>
             <span>/services/{item.alias}</span>
+            {id !== 'new' && <a href={`/services/${item.alias}`} className="btn-mini" target="_blank">Open</a>}
           </div>
         </div>
         <form action="#" onSubmit={handleSubmit(onSaveCreate)}>
@@ -221,7 +247,8 @@ export default function ServiceEdit() {
               <div className="core-side">
                 <div className="edit-block">
                   <span>Alias:</span>
-                  <input type="text" {...register('alias')} />
+                  <input type="text" {...register('alias')} disabled={id !== 'new'} />
+                  <Msg msg="Optional. If left blank - will be generated automatically." status="info" />
                 </div>
                 <div className="edit-block">
                   <span>Order:</span>

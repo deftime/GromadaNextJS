@@ -44,6 +44,12 @@ input, textarea {
       color: transparent;
     }
   }
+  &[disabled] {
+    background-color: #e5e5e5 !important;
+    border-color: #e5e5e5 !important;
+    color: grey;
+    cursor: default;
+  }
 }
 
 textarea {

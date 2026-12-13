@@ -136,13 +136,19 @@
 }
 
 .param-block {
+  display: flex;
+  align-items: center;
+  gap: vw(5);
   span {
     font-size: vw(10);
     line-height: vw(14);
     color: #000;
-    &:last-child {
+    &:nth-child(2) {
       color: grey;
     }
+  }
+  .btn-mini {
+    margin-left: vw(5);
   }
 }
 
@@ -184,6 +190,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: vw(30) vw(70);
+  input {
+    width: auto;
+  }
   .edit-block {
     margin: 0;
   }

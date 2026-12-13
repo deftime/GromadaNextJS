@@ -123,3 +123,19 @@
     opacity: 0.8;
   }
 }
+
+.btn-mini {
+  display: block;
+  font-size: vw(9);
+  line-height: vw(12);
+  text-align: center;
+  border-radius: vw(5);
+  padding: vw(3) vw(7);
+  width: fit-content;
+  background-color: grey;
+  color: #fff;
+  cursor: pointer;
+  &:hover {
+    background-color: #000;
+  }
+}

@@ -3,10 +3,10 @@ import '@/styles/admin/Msg.scss';
 
 type MsgProps = {
   msg: string;
-  status: 'error' | 'success';
+  status: 'error' | 'success' | 'info';
 }
 
-export function Msg({ msg, status = 'success' }: MsgProps) {
+export function Msg({ msg, status = 'info' }: MsgProps) {
   return (
     <div className={clsx("admin-msg", status)}>{msg}</div>
   );
