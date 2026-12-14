@@ -202,10 +202,25 @@ export default function ServiceEdit() {
 
   }
 
-  const handlerClose = () => {
-    router.push('/admin/services');
+  const handlerClose = async () => {
+    if (!item) return;
+    if (id !== 'new') return router.push('/admin/services');
 
-    // + check LOADED images
+    startTransition(async () => {
+      try {
+        if (item.imgBg.storage) {
+          const picRef = ref(storage, item.imgBg.storage);
+          await deleteObject(picRef);
+        }
+        if (item.imgIcon.storage) {
+          const picRef = ref(storage, item.imgIcon.storage);
+          await deleteObject(picRef);
+        }
+        router.push('/admin/services');
+      } catch {
+        setMsg({ text: 'Close failed! Error with deleting non-usable image', status: 'error' });
+      }
+    })
 
   }
 
