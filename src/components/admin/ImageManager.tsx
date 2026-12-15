@@ -11,7 +11,7 @@ type ImageManagerProps = {
   imgUrl: string,
   refTemplate: string,
   refString?: string,
-  onSuccess?: (url?: string, ref?: string) => void,
+  onSuccess?: (url: string, ref: string) => void,
 }
 
 type ErrorsMsgType = {
@@ -78,7 +78,7 @@ export function ImageManager({ title, imgUrl, refString, refTemplate, onSuccess 
       try {
         const picRef = ref(storage, refString);
         await deleteObject(picRef);
-        onSuccess && onSuccess();
+        onSuccess && onSuccess('', refString);
       } catch(error) {
         if (error instanceof FirebaseError) {
           setMsg({ text: `Image delete error! Code: ${error.code}`, status: 'error' });

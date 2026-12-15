@@ -224,16 +224,14 @@ export default function ServiceEdit() {
 
   }
 
-  // TODO: попробовать переделать под единую функцию - проверяем строку рефа и смотрим там icons
-  // НЕ сломать загрузку картинок в Стор!
-  const onBgUpdate = (url: string = '', ref: string = '') => {
+  const onImageUpdate = (url: string, ref: string) => {
     if (!item) return;
-    setItem({ ...item, imgBg: {url: url, storage: ref} });
-  }
-
-  const onIconUpdate = (url: string = '', ref: string = '') => {
-    if (!item) return;
-    setItem({ ...item, imgIcon: {url: url, storage: ref} });
+    const checkRef = ref.split('/');
+    if (!url) {
+      checkRef[1] === 'icons' ? setItem({ ...item, imgIcon: {url: '', storage: ''} }) : setItem({ ...item, imgBg: {url: '', storage: ''} });
+    } else {
+      checkRef[1] === 'icons' ? setItem({ ...item, imgIcon: {url: url, storage: ref} }) : setItem({ ...item, imgBg: {url: url, storage: ref} });
+    }
   }
 
   return (
@@ -257,8 +255,8 @@ export default function ServiceEdit() {
         <form action="#" onSubmit={handleSubmit(onSaveCreate)}>
           <div className="single-picture-layout">
             <div className="pic-top">
-              <ImageManager title={'Page background:'} imgUrl={item.imgBg.url} refTemplate={'images/serviceBg'} refString={item.imgBg.storage} onSuccess={onBgUpdate} />
-              <ImageManager title={'List icon:'} imgUrl={item.imgIcon.url} refTemplate={'images/icons/service'} refString={item.imgIcon.storage} onSuccess={onIconUpdate} />
+              <ImageManager title={'Page background:'} imgUrl={item.imgBg.url} refTemplate={'images/serviceBg'} refString={item.imgBg.storage} onSuccess={onImageUpdate} />
+              <ImageManager title={'List icon:'} imgUrl={item.imgIcon.url} refTemplate={'images/icons/service'} refString={item.imgIcon.storage} onSuccess={onImageUpdate} />
               <div className="core-side">
                 <div className="edit-block">
                   <span>Alias:</span>

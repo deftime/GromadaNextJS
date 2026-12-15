@@ -190,9 +190,13 @@ export default function TeamMemberEdit() {
   }
 
   // Функция для компонента Управления Изображениями, которая забираем из него Ссылку и Реф.
-  const onImageUpdate = (url: string = '', ref: string = '') => {
+  const onImageUpdate = (url: string, ref: string) => {
     if (!item) return;
-    setItem({ ...item, photo: {url: url, storage: ref} });
+    if (!url) {
+      setItem({ ...item, photo: {url: '', storage: ''} });
+    } else {
+      setItem({ ...item, photo: {url: url, storage: ref} });
+    }
   }
 
   return (
