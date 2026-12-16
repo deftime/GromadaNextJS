@@ -139,3 +139,23 @@
     background-color: #000;
   }
 }
+
+.btn-add {
+  display: block;
+  font-size: vw(30);
+  line-height: vw(20);
+  color: #fff;
+  text-align: center;
+  border-radius: vw(5);
+  padding: 0 0 vw(4) 0;
+  background-color: $brandGreen;
+  width: vw(35);
+  height: vw(35);
+  cursor: pointer;
+  &.del {
+    background-color: $adminRed;
+  }
+  &:hover {
+    opacity: 0.8;
+  }
+}

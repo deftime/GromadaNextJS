@@ -59,19 +59,19 @@
       color: $brandGreen;
     }
     &.sec {
-      background-color: #305987;
-      border-color: #305987;
+      background-color: $adminBlue;
+      border-color: $adminBlue;
       &:hover {
         background: transparent;
-        color: #305987;
+        color: $adminBlue;
       }
     }
     &.warn {
-      background-color: #a42222;
-      border-color: #a42222;
+      background-color: $adminRed;
+      border-color: $adminRed;
       &:hover {
         background: transparent;
-        color: #a42222;
+        color: $adminRed;
       }
     }
     &.disabled {
@@ -226,6 +226,38 @@
   align-items: center;
   gap: vw(10);
   margin-right: auto;
+}
+
+fieldset.edit-set {
+  padding: vw(10);
+  border: 2px solid $brandBlack;
+  border-radius: vw(5);
+  margin-top: vw(20);
+  .set-title {
+    font-size: vw(12);
+    line-height: vw(16);
+    font-weight: 500;
+    background-color: #fff;
+    padding: vw(5) vw(10);
+    margin: vw(-26) 0 vw(10) 0;
+    width: fit-content;
+  }
+  .set-elem {
+    position: relative;
+    padding: vw(10) vw(60) vw(10) vw(10);
+    margin-bottom: vw(10);
+    background-color: #e5e5e5;
+    .btn-add {
+      position: absolute;
+      top: vw(10);
+      right: vw(10);
+    }
+    &.named {
+      .btn-add {
+        top: vw(30);
+      }
+    }
+  }
 }
 
 // Layouts

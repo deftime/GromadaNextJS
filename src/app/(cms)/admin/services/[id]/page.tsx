@@ -293,6 +293,48 @@ export default function ServiceEdit() {
                 <span>Short description for list:</span>
                 <textarea {...register('descList')} />
               </div>
+              <fieldset className="edit-set">
+                <div className="set-title">Features:</div>
+                <div className="set-elem">
+                  <div className="edit-block">
+                    <input type="text" />
+                  </div>
+                  <button type="button" className="btn-add del">-</button>
+                </div>
+                <div className="set-elem">
+                  <div className="edit-block">
+                    <input type="text" />
+                  </div>
+                  <button type="button" className="btn-add del">-</button>
+                </div>
+                <button type="button" className="btn-add add">+</button>
+              </fieldset>
+              <fieldset className="edit-set">
+                <div className="set-title">Activities:</div>
+                <div className="set-elem named">
+                  <div className="edit-block">
+                    <span>Category:</span>
+                    <input type="text" />
+                  </div>
+                  <div className="edit-block">
+                    <span>Title:</span>
+                    <input type="text" />
+                  </div>
+                  <div className="edit-block">
+                    <span>Description:</span>
+                    <textarea />
+                  </div>
+                  <div className="edit-block checkbox">
+                    <label>
+                      <input type="checkbox" />
+                      <span className="box"></span>
+                      <span className="label">Popup (Show details of activity)</span>
+                    </label>
+                  </div>
+                  <button type="button" className="btn-add del">-</button>
+                </div>
+                <button type="button" className="btn-add add">+</button>
+              </fieldset>
             </div>
             <div className="edit-block btns">
               <div className="btn-msg">
