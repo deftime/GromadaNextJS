@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import clsx from "clsx";
 
 import { deleteObject, ref } from "firebase/storage";
@@ -10,6 +10,7 @@ import { storage } from "@/api/firebase-client";
 import { ServiceType } from "@/types/firebase-data";
 import { ServiceObject } from "@/types/classes";
 import { latinFromCyr } from "@/utils/latinFromCyr";
+import { arrFromObject } from "@/utils/arrFromObject";
 import { getService, createService, updateService, deleteService } from "@/actions/services";
 
 import { ImageManager } from "@/components/admin/ImageManager";
@@ -25,9 +26,15 @@ type FormDataType = {
   sub: string;
   desc: string;
   descList: string;
-
-  // + features & activities
-
+  features: {
+    desc: string;
+  }[];
+  activities: {
+    category: string;
+    title: string;
+    desc: string;
+    isPopuped: boolean;
+  }[]
 }
 
 type ErrorsMsgType = {
@@ -42,7 +49,7 @@ export default function ServiceEdit() {
   const [ isImgPending, startTransition ] = useTransition();
   const [item, setItem] = useState<ServiceType | null>(null);
   const [msg, setMsg] = useState<ErrorsMsgType>(null);
-  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<FormDataType>({
+  const { register, handleSubmit, reset, control, formState: { isSubmitting } } = useForm<FormDataType>({
     defaultValues: {
       alias: '',
       order: 0,
@@ -51,11 +58,12 @@ export default function ServiceEdit() {
       sub: '',
       desc: '',
       descList: '',
-
-      // + features & activities
-
+      features: [],
+      activities: []
     }
   });
+  const { fields: fFields, append: fAppend, remove: fRemove } = useFieldArray({control, name: 'features'});
+  const { fields: aFields, append: aAppend, remove: aRemove } = useFieldArray({control, name: 'activities'});
 
   // Один раз получаем данные Итема или открываем пустую форму нового Итема
   useEffect(()=> {
@@ -87,6 +95,29 @@ export default function ServiceEdit() {
     alias && getService(alias).then(result => {
       if (result.data && !ignore) {
         setItem(result.data);
+
+        // Тут мы превращаем полученные из базы объекти в МАССИВЫ для формы
+
+        let features: { desc: string }[];
+        let activities: {
+          category: string;
+          title: string;
+          text: string;
+          isPopuped: boolean;
+        }[];
+
+        if (result.data.features) {
+          features = arrFromObject(result.data.features).map(item => ({ desc: item }));
+        } else {
+          features = [];
+        }
+
+        if (result.data.activities) {
+          activities = arrFromObject(result.data.activities);
+        } else {
+          activities = [];
+        }
+
         reset({
           alias: alias,
           order: result.data.order,
@@ -95,10 +126,10 @@ export default function ServiceEdit() {
           sub: result.data.sub,
           desc: result.data.desc,
           descList: result.data.descList,
-
-          // + features & activities
-
+          features: features,
+          activities: activities
         })
+
       } else if (!ignore) {
         setMsg({ text: 'Error get data. No data available!', status: 'error' });
       }
@@ -114,16 +145,51 @@ export default function ServiceEdit() {
 
   const onSaveCreate = async (formData: FormDataType) => {
     if (!item) return;
+
+    // Тут мы превращаем полученные массивы из формы в ОБЪЕКТЫ для базы
+    // Независимо от того, сохраняем или создаем новый итем - мы готовым наборы Features и Activities
+
+    let features: { [p: string]: string } | undefined = {};
+    let activities: {
+      [p: string]: {
+        category: string;
+        title: string;
+        text: string;
+        isPopuped: boolean;
+      }
+    } | undefined = {};
+
+    if (formData.features.length > 0) {
+      for (let i= 0; i < formData.features.length; i++) {
+        features[i] = formData.features[i].desc;
+      }
+    } else {
+      features = undefined;
+    }
+
+    if (formData.activities.length > 0) {
+      for (let i= 0; i < formData.activities.length; i++) {
+        activities[i] = {
+          category: formData.activities[i].category,
+          title: formData.activities[i].title,
+          text: formData.activities[i].desc,
+          isPopuped: formData.activities[i].isPopuped
+        }
+      }
+    } else {
+      activities = undefined;
+    }
+
     if (id === 'new') {
 
-      // + features & activities
-      // Проверяем заполнение features & activities и правильно передаем их в конструктор
+      console.log(formData);
+
       // ВАРИАНТ - не делать их опциональными в базе, а создавать всегда, но если нет - пустые строки
 
       // Если мы сами не вписали алиас вручную - генерируем его из заголовка
       let alias = formData.alias.trim() === '' ? latinFromCyr(formData.title) : formData.alias;
 
-      const sr = new ServiceObject(formData.title, formData.sub, formData.desc, formData.descList, item.imgBg.url, item.imgBg.storage, item.imgIcon.url, item.imgIcon.storage, alias, formData.order, formData.active, undefined, undefined);
+      const sr = new ServiceObject(formData.title, formData.sub, formData.desc, formData.descList, item.imgBg.url, item.imgBg.storage, item.imgIcon.url, item.imgIcon.storage, alias, formData.order, formData.active, features, activities);
       try {
         const { error, success } = await createService({...sr});
         if (success) {
@@ -139,28 +205,30 @@ export default function ServiceEdit() {
 
     } else {
 
+      let updateObject: ServiceType = {
+        title: formData.title,
+        sub: formData.sub,
+        desc: formData.desc,
+        descList: formData.descList,
+        id: id,
+        alias: formData.alias,
+        order: formData.order,
+        active: formData.active,
+        imgBg: {
+          url: item.imgBg.url,
+          storage: item.imgBg.storage,
+        },
+        imgIcon: {
+          url: item.imgIcon.url,
+          storage: item.imgIcon.storage,
+        }
+      }
+
+      if (features) updateObject.features = features;
+      if (activities) updateObject.activities = activities;
+
       try {
-        const { success, error } = await updateService({
-          title: formData.title,
-          sub: formData.sub,
-          desc: formData.desc,
-          descList: formData.descList,
-          id: id,
-          alias: formData.alias,
-          order: formData.order,
-          active: formData.active,
-          imgBg: {
-            url: item.imgBg.url,
-            storage: item.imgBg.storage,
-          },
-          imgIcon: {
-            url: item.imgIcon.url,
-            storage: item.imgIcon.storage,
-          }
-
-          // + features & activities
-
-        });
+        const { success, error } = await updateService(updateObject);
         if (success) {
           setMsg({ text: success, status: 'success' });
         } else if (error) {
@@ -293,48 +361,51 @@ export default function ServiceEdit() {
                 <span>Short description for list:</span>
                 <textarea {...register('descList')} />
               </div>
+
+              {/* Тут идет выстраивание динамический полей Features */}
               <fieldset className="edit-set">
                 <div className="set-title">Features:</div>
-                <div className="set-elem">
-                  <div className="edit-block">
-                    <input type="text" />
+                {fFields.map((field, index) => (
+                  <div key={field.id} className="set-elem">
+                    <div className="edit-block">
+                      <input type="text" {...register(`features.${index}.desc`)} />
+                    </div>
+                    <button type="button" className="btn-add del" onClick={() => fRemove(index)}>-</button>
                   </div>
-                  <button type="button" className="btn-add del">-</button>
-                </div>
-                <div className="set-elem">
-                  <div className="edit-block">
-                    <input type="text" />
-                  </div>
-                  <button type="button" className="btn-add del">-</button>
-                </div>
-                <button type="button" className="btn-add add">+</button>
+                ))}
+                <button type="button" className="btn-add add" onClick={ ()=> fAppend({desc: ''}) }>+</button>
               </fieldset>
+
+              {/* Тут идет выстраивание динамический полей Activities */}
               <fieldset className="edit-set">
                 <div className="set-title">Activities:</div>
-                <div className="set-elem named">
-                  <div className="edit-block">
-                    <span>Category:</span>
-                    <input type="text" />
+                {aFields.map((field, index) => (
+                  <div key={field.id} className="set-elem named">
+                    <div className="edit-block">
+                      <span>Category:</span>
+                      <input type="text" {...register(`activities.${index}.category`)} />
+                    </div>
+                    <div className="edit-block">
+                      <span>Title:</span>
+                      <input type="text" {...register(`activities.${index}.title`)} />
+                    </div>
+                    <div className="edit-block">
+                      <span>Description:</span>
+                      <textarea {...register(`activities.${index}.desc`)} />
+                    </div>
+                    <div className="edit-block checkbox">
+                      <label>
+                        <input type="checkbox" {...register(`activities.${index}.isPopuped`)} />
+                        <span className="box"></span>
+                        <span className="label">Popup (Show details of activity)</span>
+                      </label>
+                    </div>
+                    <button type="button" className="btn-add del" onClick={() => aRemove(index)}>-</button>
                   </div>
-                  <div className="edit-block">
-                    <span>Title:</span>
-                    <input type="text" />
-                  </div>
-                  <div className="edit-block">
-                    <span>Description:</span>
-                    <textarea />
-                  </div>
-                  <div className="edit-block checkbox">
-                    <label>
-                      <input type="checkbox" />
-                      <span className="box"></span>
-                      <span className="label">Popup (Show details of activity)</span>
-                    </label>
-                  </div>
-                  <button type="button" className="btn-add del">-</button>
-                </div>
-                <button type="button" className="btn-add add">+</button>
+                ))}
+                <button type="button" className="btn-add add" onClick={ () => aAppend({category: '', title: '', desc: '', isPopuped: false}) }>+</button>
               </fieldset>
+
             </div>
             <div className="edit-block btns">
               <div className="btn-msg">
