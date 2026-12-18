@@ -32,7 +32,7 @@ type FormDataType = {
   activities: {
     category: string;
     title: string;
-    desc: string;
+    text: string;
     isPopuped: boolean;
   }[]
 }
@@ -62,12 +62,13 @@ export default function ServiceEdit() {
       activities: []
     }
   });
+  // Управление динамическми полями через отдельный специальный хук
   const { fields: fFields, append: fAppend, remove: fRemove } = useFieldArray({control, name: 'features'});
   const { fields: aFields, append: aAppend, remove: aRemove } = useFieldArray({control, name: 'activities'});
 
   // Один раз получаем данные Итема или открываем пустую форму нового Итема
   useEffect(()=> {
-    let ignore = false;
+    let ignore = false; // Защита от устаревших данных в случае последовательных медленных запросов
     const alias = params.get('alias');
 
     if (id === 'new') {
@@ -134,6 +135,7 @@ export default function ServiceEdit() {
         setMsg({ text: 'Error get data. No data available!', status: 'error' });
       }
     }).catch (error => {
+      setMsg({ text: 'General connection error!', status: 'error' });
       console.error(error);
     })
 
@@ -172,7 +174,7 @@ export default function ServiceEdit() {
         activities[i] = {
           category: formData.activities[i].category,
           title: formData.activities[i].title,
-          text: formData.activities[i].desc,
+          text: formData.activities[i].text,
           isPopuped: formData.activities[i].isPopuped
         }
       }
@@ -391,7 +393,7 @@ export default function ServiceEdit() {
                     </div>
                     <div className="edit-block">
                       <span>Description:</span>
-                      <textarea {...register(`activities.${index}.desc`)} />
+                      <textarea {...register(`activities.${index}.text`)} />
                     </div>
                     <div className="edit-block checkbox">
                       <label>
@@ -403,7 +405,7 @@ export default function ServiceEdit() {
                     <button type="button" className="btn-add del" onClick={() => aRemove(index)}>-</button>
                   </div>
                 ))}
-                <button type="button" className="btn-add add" onClick={ () => aAppend({category: '', title: '', desc: '', isPopuped: false}) }>+</button>
+                <button type="button" className="btn-add add" onClick={ () => aAppend({category: '', title: '', text: '', isPopuped: false}) }>+</button>
               </fieldset>
 
             </div>
