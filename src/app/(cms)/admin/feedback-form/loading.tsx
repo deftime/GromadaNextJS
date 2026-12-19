@@ -1,4 +1,4 @@
-import { SkeletonList } from "@/components/admin/Skeletons";
+import { SkeletonList } from "@/components/Skeletons";
 
 export default function Loading() {
   return <SkeletonList />;

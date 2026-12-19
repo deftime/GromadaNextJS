@@ -7,7 +7,7 @@ import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from '@/api/firebase-client';
 import { createSession, deleteSession } from "@/api/adminAuthSession";
 
-import { SkeletonLogin } from "@/components/admin/Skeletons";
+import { SkeletonLogin } from "@/components/Skeletons";
 import '@/styles/admin/edit.scss';
 import '@/styles/admin/LoginPage.scss';
 

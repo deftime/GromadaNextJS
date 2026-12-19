@@ -6,7 +6,7 @@ import { TeamSection } from "@/sections/TeamSection";
 import { ServicesSection } from "@/sections/ServicesSection";
 import { OfficesSection } from "@/sections/OfficesSection";
 import { ContactsSection } from "@/sections/ContactsSection";
-import { SkeletonTeam } from "@/components/Skeletons";
+import { SkeletonTeam, SkeletonServices } from "@/components/Skeletons";
 
 export default function Home() {
   return (
@@ -16,7 +16,9 @@ export default function Home() {
       <Suspense fallback={<SkeletonTeam />}>
         <TeamSection />
       </Suspense>
-      <ServicesSection />
+      <Suspense fallback={<SkeletonServices />}>
+        <ServicesSection />
+      </Suspense>
       <OfficesSection />
       <ContactsSection />
     </>

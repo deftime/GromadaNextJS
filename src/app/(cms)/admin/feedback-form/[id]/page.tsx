@@ -9,7 +9,7 @@ import { FeedbackType } from "@/types/firebase-data";
 import { deleteFeedback, getFeedback, updateFeedback } from "@/actions/feedbacks";
 
 import { Msg } from "@/components/admin/Msg";
-import { SkeletonEdit } from "@/components/admin/Skeletons";
+import { SkeletonEdit } from "@/components/Skeletons";
 import '@/styles/admin/edit.scss';
 
 // Страница просмотра и редактирования елемента Фидбека

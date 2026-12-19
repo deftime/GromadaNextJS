@@ -1,5 +1,6 @@
 import { Title } from "@/components/Title";
 import { ServicePlate } from "@/components/ServicePlate";
+import { SkeletonServices } from "@/components/Skeletons";
 
 const SERVICES = [
   {
@@ -54,17 +55,20 @@ const SERVICES = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-24 px-8 bg-[#FAFAF8] md:py-36 md:px-16" aria-label="Наші послуги">
-      <div className="max-w-5xl mx-auto">
+    // <section id="services" className="py-24 px-8 bg-[#FAFAF8] md:py-36 md:px-16" aria-label="Наші послуги">
+    //   <div className="max-w-5xl mx-auto">
+    //
+    //     <Title sup={'Правова допомога'} title={'Наші послуги'} />
+    //
+    //     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+    //       {SERVICES.map((service) => (
+    //         <ServicePlate key={service.title} icon={service.icon} title={service.title} desc={service.desc} link={service.url} />
+    //       ))}
+    //     </div>
+    //   </div>
+    // </section>
 
-        <Title sup={'Правова допомога'} title={'Наші послуги'} />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SERVICES.map((service) => (
-            <ServicePlate key={service.title} icon={service.icon} title={service.title} desc={service.desc} link={service.url} />
-          ))}
-        </div>
-      </div>
-    </section>
+    // TEMPORARY!
+    <SkeletonServices />
   )
 }

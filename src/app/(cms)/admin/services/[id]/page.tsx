@@ -14,7 +14,7 @@ import { arrFromObject } from "@/utils/arrFromObject";
 import { getService, createService, updateService, deleteService } from "@/actions/services";
 
 import { ImageManager } from "@/components/admin/ImageManager";
-import { SkeletonEdit } from "@/components/admin/Skeletons";
+import { SkeletonEdit } from "@/components/Skeletons";
 import { Msg } from "@/components/admin/Msg";
 import '@/styles/admin/edit.scss';
 
