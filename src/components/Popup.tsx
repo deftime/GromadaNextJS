@@ -1,6 +1,7 @@
 'use client'
 
 import { ReactNode } from "react";
+import { motion } from "motion/react";
 import crossIcon from '@/assets/cross.svg';
 import cls from '@/styles/modules/popup.module.scss';
 
@@ -16,11 +17,19 @@ export function Popup({ children, isOpen, onClose }: PopupProps) {
   if (!isOpen) return null;
 
   return (
-    <div className={cls.popupWrapper} onClick={onClose}>
-      <div className={cls.popup} onClick={(e) => e.stopPropagation()}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className={cls.popupWrapper} onClick={onClose}>
+      <motion.div
+        initial={{ y: 100 }}
+        animate={{ y: 0 }}
+        exit={{ opacity: 0 }} className={cls.popup} onClick={(e) => e.stopPropagation()}>
         <img src={crossIcon.src} alt="close icon" className={cls.closeBtn} onClick={onClose} />
         {children}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

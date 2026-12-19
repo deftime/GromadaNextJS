@@ -36,9 +36,8 @@ export default async function ServicePage({ params }: { params: Promise<{ alias:
     return notFound();
   }
 
-  // TODO: Исправить вероятность пустой строки в пропсе картинки
-  // TODO: Подправить появление попапа на фронте
   // TODO: Вывести список услуг
+  // TODO: Разобраться с желтым выделенным словом в заголовке Услуги
 
   return (
     <>

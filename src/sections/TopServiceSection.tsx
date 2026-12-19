@@ -11,9 +11,9 @@ type TopServiceSectionProps = {
 export function TopServiceSection({ title, sub, desc, img }: TopServiceSectionProps) {
   return (
     <section className="relative flex flex-col bg-cover bg-[100%, 42%] min-h-190 md:min-h-screen overflow-hidden" aria-label="Цивільні справи">
-      <Image src={img} alt="service-civil-img" width={1800} height={1080}
-        className="absolute z-0 top-0 left-0 object-cover w-full h-full"
-      />
+      {img && <Image src={img} alt="service-civil-img" width={1800} height={1080}
+              className="absolute z-0 top-0 left-0 object-cover w-full h-full"
+      />}
       <div className="absolute inset-0"
         style={{
           background: "linear-gradient(90deg, rgba(36,17,2,0.95) 0%, rgba(36,17,2,0.8) 45%, rgba(36,17,2,0.3) 100%)",

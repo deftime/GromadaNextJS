@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState } from "react";
-import clsx from "clsx";
+import { useState } from "react";
+import { AnimatePresence } from "motion/react";
 import { Popup } from "@/components/Popup";
+import clsx from "clsx";
 
 type ActivityProps = {
   num: number;
@@ -13,11 +14,7 @@ type ActivityProps = {
 }
 
 export function ActivityPlate({ num, category, title, text, isPopuped = false }: ActivityProps) {
-  const [isOpenPopup, setIsOpenPopup] = useState(false);
-
-  useEffect(()=>{
-    document.body.style.overflow = isOpenPopup ? 'hidden' : 'auto';
-  }, [isOpenPopup])
+  const [isOpenPopup, setIsOpenPopup] = useState<boolean>(false);
 
   return (
     <>
@@ -40,17 +37,19 @@ export function ActivityPlate({ num, category, title, text, isPopuped = false }:
 
       {/* Попап, который показывает больше текста практики */}
       {/* Откроеться, только если ВКЛЮЧЕН для этой карточки */}
-      <Popup isOpen={isOpenPopup} onClose={() => setIsOpenPopup(false)}>
-        <div className="text-[10px] text-[#5157A3] font-semibold tracking-[0.18em] uppercase">
-          {category}
-        </div>
-        <div className="font-['PlayfairDisplay'] text-[1.45rem] text-[#241102] font-semibold leading-[1.28] mb-5">
-          {title}
-        </div>
-        <div className="text-sm text-[#3D3229] opacity-65 leading-6 max-h-130 overflow-scroll">
-          {text}
-        </div>
-      </Popup>
+      <AnimatePresence>
+        {isOpenPopup && <Popup isOpen={isOpenPopup} onClose={() => setIsOpenPopup(false)}>
+          <div className="text-[10px] text-[#5157A3] font-semibold tracking-[0.18em] uppercase">
+            {category}
+          </div>
+          <div className="font-['PlayfairDisplay'] text-[1.45rem] text-[#241102] font-semibold leading-[1.28] mb-5">
+            {title}
+          </div>
+          <div className="text-sm text-[#3D3229] opacity-65 leading-6 max-h-130 overflow-auto">
+            {text}
+          </div>
+        </Popup>}
+      </AnimatePresence>
     </>
   );
 }
