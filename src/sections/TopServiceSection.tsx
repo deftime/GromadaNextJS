@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { ReactNode } from "react";
 
 type TopServiceSectionProps = {
-  title: ReactNode;
+  title: string;
   sub: string;
   desc: string;
   img: string;
 }
 
 export function TopServiceSection({ title, sub, desc, img }: TopServiceSectionProps) {
+  const prepareTitle = title.split(/(\*[^*]+\*)/g); // Разбиваем строку по символам *, что бы обернуть выделенные слова в <span>
+
   return (
     <section className="relative flex flex-col bg-cover bg-[100%, 42%] min-h-190 md:min-h-screen overflow-hidden" aria-label="Цивільні справи">
       {img && <Image src={img} alt="service-civil-img" width={1800} height={1080}
@@ -28,8 +29,9 @@ export function TopServiceSection({ title, sub, desc, img }: TopServiceSectionPr
           </span>
         </div>
         <h1 className="font-['PlayfairDisplay'] font-bold text-white leading-none tracking-[-0.035em] text-[50px] md:text-[80px]">
-          {title}
-          {/*<span className="text-[#FFBF37] italic">справи</span>*/}
+          {prepareTitle.map((part, i) =>
+            i % 2 === 1 ? <span key={i} className="block text-[#FFBF37] italic">{part.slice(1, -1)}</span> : part
+          )}
         </h1>
         <div className="font-['PlayfairDisplay'] mt-9 text-white text-xl md:text-2xl leading-snug max-w-2xl">
           {sub}
