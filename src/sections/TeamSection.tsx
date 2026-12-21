@@ -6,12 +6,21 @@ import { TeamMemberType } from "@/types/firebase-data";
 import { Title } from "@/components/Title";
 import { Person } from "@/components/Person";
 import { ShowMoreLayout } from "@/components/ShowMoreLayout";
+import { ErrorSection } from "@/sections/ErrorSection";
 
 
 export async function TeamSection() {
-  const snapshot = await dbServer.ref('Team').once('value');
-  const unsortedData: TeamMemberType[] = arrFromObject(snapshot.val());
-  const readyData: TeamMemberType[] = sortByOrder(unsortedData);
+  let readyData: TeamMemberType[];
+  try {
+    const snapshot = await dbServer.ref('Team').once('value');
+    const unsortedData: TeamMemberType[] = arrFromObject(snapshot.val());
+    readyData = sortByOrder(unsortedData);
+  } catch (error) {
+    console.log(error);
+    return <ErrorSection text="Ой, в цьому блоці щось не так! 😱 Помилка отримання данних." />
+  }
+
+  // TODO: Оптимизировать вывод активных элементов: проверка активности на этапе подготовки массива и сбор только активных. Если масив пуст - секция НЕ выводится.
 
   return (
     <section id="team" className="py-24 md:py-30 px-8 md:px-16 bg-white" aria-label="Наша команда">
