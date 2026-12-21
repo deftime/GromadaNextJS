@@ -17,7 +17,7 @@ export function Item({ num, id, title, href, options, isDisabled }: ItemProps) {
   return (
     <Link href={`/admin/${href}`} className={clsx("admin-item", isDisabled && "disabled")}>
       <div className="num">{num}.</div>
-      <div className="title">{title}</div>
+      <div className="title">{title.replaceAll('*', '')}</div>
       <div className="side-zone">
         {options && options.map((option) => (
           <div key={option} className="option">{option}</div>

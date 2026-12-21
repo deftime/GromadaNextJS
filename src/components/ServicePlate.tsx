@@ -19,7 +19,7 @@ export function ServicePlate({ icon, title, desc, link }: ServicePlateProps) {
 
       <div>
         <span className="block mb-2 text-[18px] font-semibold leading-[1.3] text-[#241102]">
-          {title}
+          {title.replaceAll('*', '')}
         </span>
         <span className="block text-sm text-[#3D3229] opacity-65 leading-relaxed">
           {desc}

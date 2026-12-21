@@ -8,7 +8,6 @@ import { Person } from "@/components/Person";
 import { ShowMoreLayout } from "@/components/ShowMoreLayout";
 import { ErrorSection } from "@/sections/ErrorSection";
 
-
 export async function TeamSection() {
   let readyData: TeamMemberType[];
   try {

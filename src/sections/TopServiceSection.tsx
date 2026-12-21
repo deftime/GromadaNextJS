@@ -7,6 +7,8 @@ type TopServiceSectionProps = {
   img: string;
 }
 
+// TODO: Вывести систему оборачивания слов в SPAN в отдельный компонент, учитывай разную стилистику выделенных слов
+
 export function TopServiceSection({ title, sub, desc, img }: TopServiceSectionProps) {
   const prepareTitle = title.split(/(\*[^*]+\*)/g); // Разбиваем строку по символам *, что бы обернуть выделенные слова в <span>
 

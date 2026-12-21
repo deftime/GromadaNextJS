@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { TopServiceSection } from "@/sections/TopServiceSection";
-import { ListFeaturesSection } from "@/sections/ListFeaturesSection";
-import { ActivityGridSection } from "@/sections/ActivityGridSection";
 import { dbServer } from "@/api/firebase-server";
 import { ServiceType } from "@/types/firebase-data";
 import { arrFromObject } from "@/utils/arrFromObject";
+
+import { TopServiceSection } from "@/sections/TopServiceSection";
+import { ListFeaturesSection } from "@/sections/ListFeaturesSection";
+import { ActivityGridSection } from "@/sections/ActivityGridSection";
 
 type Feature = string[];
 
@@ -35,8 +35,6 @@ export default async function ServicePage({ params }: { params: Promise<{ alias:
   } catch (error) {
     return notFound();
   }
-
-  // TODO: Разобраться с желтым выделенным словом в заголовке Услуги
 
   return (
     <>
