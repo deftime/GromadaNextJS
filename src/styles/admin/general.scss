@@ -8,6 +8,7 @@
 
 .admin-layout {
   padding: 0;
+  height: 100vh;
 }
 
 .admin-top {
@@ -58,7 +59,7 @@
 
 .admin-base {
   display: flex;
-  min-height: 100vh;
+  height: 94.3%;
   .sidebar {
     flex-shrink: 0;
     width: vw(180);
@@ -68,6 +69,7 @@
   .page-zone {
     flex-grow: 1;
     padding: vw(15);
+    overflow: auto;
   }
 }
 

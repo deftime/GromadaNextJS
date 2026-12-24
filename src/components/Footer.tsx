@@ -37,28 +37,28 @@ export function Footer() {
             <div className="text-xs text-[#FFBF37] font-semibold tracking-[0.18em] uppercase mb-6">
               Напрямки
             </div>
-            <Link href="/services/cryminalni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/kryminalni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Кримінальний
             </Link>
-            <Link href="/services/civilni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/tsyvilni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Цивільний
             </Link>
-            <Link href="/services/administrativni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/administratyvne-pravo" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Адміністративний
             </Link>
-            <Link href="/services/gospodarsky-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/hospodarski-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Господарський
             </Link>
-            <Link href="/services/vyiskovi-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/viiskovi-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Військовий
             </Link>
-            <Link href="/services/trydovi-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/trudovi-ta-pensiini-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Трудовий
             </Link>
-            <Link href="/services/symeini-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/simeini-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Сімейний
             </Link>
-            <Link href="/services/creditni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
+            <Link href="/services/krnedytni-spravy" className="block text-sm text-white/60 transition-colors duration-200 hover:text-[#FFBF37] mb-3">
               Кредитний
             </Link>
           </div>
