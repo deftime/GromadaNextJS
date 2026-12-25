@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, useTransition } from "react";
 import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 import { FirebaseError } from "firebase/app";

@@ -1,5 +1,12 @@
+import { UserInfo } from "@/components/admin/UserInfo";
+import '@/styles/admin/PanelPage.scss';
+
 export default function Panel() {
+
   return (
-    <div className="text-center">Welcome to administration panel!</div>
+    <>
+      <div className="sector-title">Welcome to admin panel!</div>
+      <UserInfo />
+    </>
   )
 }
