@@ -1,1 +1,12 @@
 @use '../variables' as *;
+
+.sector-title {
+  font-size: vw(20);
+  line-height: vw(23);
+  font-weight: 500;
+  text-align: center;
+  color: $brandBlack;
+  margin-bottom: vw(10);
+  padding-bottom: vw(10);
+  border-bottom: 1px solid $brandBlack;
+}

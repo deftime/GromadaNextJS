@@ -37,6 +37,19 @@ export function SkeletonLogin() {
   )
 }
 
+export function SkeletonUserInfo() {
+  return (
+    <div className="skeleton-admin user">
+      <div className="ava"></div>
+      <div className="info">
+        <div className="line"></div>
+        <div className="line"></div>
+        <div className="line"></div>
+      </div>
+    </div>
+  )
+}
+
 // User
 
 export function SkeletonTeam() {

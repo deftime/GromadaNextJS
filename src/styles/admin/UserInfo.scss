@@ -17,6 +17,7 @@
   }
   .line {
     display: flex;
+    align-items: center;
     gap: vw(10);
     font-size: vw(12);
     line-height: vw(16);
@@ -25,7 +26,30 @@
       min-width: vw(50);
     }
     span:last-child {
-      color: #5f8ebc;
+      color: $adminBlueLight;
+    }
+    input[disabled] {
+      font-size: vw(12);
+      line-height: vw(16);
+      color: $adminBlueLight;
+      background: none !important;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+    }
+    button {
+      flex-shrink: 0;
+      width: auto;
+      height: vw(15);
+      opacity: 0.5;
+      cursor: pointer;
+      img {
+        width: auto;
+        height: 100%;
+      }
+      &:hover {
+        opacity: 1;
+      }
     }
     &:nth-child(n+2) {
       margin-top: vw(10);

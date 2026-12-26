@@ -94,6 +94,28 @@
       background-color: gray;
     }
   }
+  &.user {
+    display: flex;
+    gap: vw(20);
+    border-radius: vw(10);
+    width: fit-content;
+    .ava {
+      flex-shrink: 0;
+      width: vw(100);
+      height: vw(100);
+      border-radius: 50%;
+      background-color: gray;
+    }
+    .info {
+      width: vw(200);
+    }
+    .line {
+      height: vw(30);
+      margin-bottom: vw(10);
+      border-radius: vw(10);
+      background-color: #d1d1d1;
+    }
+  }
 }
 
 .skeleton-login {
