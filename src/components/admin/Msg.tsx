@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import '@/styles/admin/Msg.scss';
 
-type MsgProps = {
+export type MsgProps = {
   msg: string;
   status: 'error' | 'success' | 'info';
 }
