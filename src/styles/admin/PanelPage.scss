@@ -10,3 +10,10 @@
   padding-bottom: vw(10);
   border-bottom: 1px solid $brandBlack;
 }
+
+.brick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: vw(20);
+  margin-top: vw(20);
+}

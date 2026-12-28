@@ -1,0 +1,52 @@
+@use '../variables' as *;
+
+.nav-brick {
+  display: block;
+  width: vw(250);
+  min-height: vw(250);
+  padding: vw(20);
+  border: 1px solid $brandBlack;
+  border-radius: vw(10);
+  .top {
+    display: flex;
+    align-items: center;
+    gap: vw(20);
+    margin-bottom: vw(20);
+    img {
+      display: block;
+      width: auto;
+      height: vw(50);
+    }
+    span {
+      font-size: vw(20);
+      line-height: vw(25);
+      font-weight: 500;
+    }
+  }
+  .desc {
+    font-size: vw(12);
+    line-height: vw(16);
+    color: grey;
+  }
+  &:hover {
+    .desc {
+      color: #000;
+    }
+  }
+  &.team:hover {
+    .top img {
+      filter: brightness(0) saturate(100%) invert(55%) sepia(22%) saturate(878%) hue-rotate(176deg) brightness(90%) contrast(88%);
+      
+    }
+  }
+  &.services:hover {
+    .top img {
+      filter: brightness(0) saturate(100%) invert(64%) sepia(18%) saturate(698%) hue-rotate(73deg) brightness(91%) contrast(87%);
+    }
+  }
+  &.feedback:hover {
+    .top img {
+      filter: brightness(0) saturate(100%) invert(71%) sepia(69%) saturate(1094%) hue-rotate(342deg) brightness(101%) contrast(96%);
+    }
+  }
+}
