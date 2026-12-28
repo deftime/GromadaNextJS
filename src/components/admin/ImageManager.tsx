@@ -97,7 +97,7 @@ export function ImageManager({ title, imgUrl, refString, refTemplate, onSuccess 
         {imgUrl && <img src={imgUrl} alt="image preview"/>}
       </div>
       <div className="edit-block">
-        <input type="file" ref={imgRef}/>
+        <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" ref={imgRef}/>
       </div>
       {msg && <Msg msg={msg.text} status={msg.status} />}
       <div className="edit-block btns">

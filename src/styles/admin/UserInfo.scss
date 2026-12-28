@@ -2,21 +2,25 @@
 @use '../templates' as *;
 
 .user-block {
-  padding: vw(15) vw(20) vw(20) vw(20);
+  padding: 0 0 vw(20) 0;
   background-color: rgba(0, 128, 0, 0.1);
   border-radius: vw(10);
+  overflow: hidden;
   width: fit-content;
-  .inner {
-    display: flex;
-    align-items: flex-start;
-    gap: vw(20);
-  }
   .title {
     font-size: vw(14);
     line-height: vw(16);
     font-weight: 500;
     text-align: center;
-    margin-bottom: vw(20);
+    padding: vw(15) vw(20) vw(10) vw(20);
+    margin-bottom: vw(10);
+    background-color: rgba(95, 142, 188, 0.4);
+  }
+  .inner {
+    display: flex;
+    align-items: flex-start;
+    gap: vw(20);
+    padding: 0 vw(20);
   }
   .ava-box {
     @extend %flexCenter;
@@ -51,6 +55,7 @@
       img {
         width: vw(30);
         height: auto;
+        filter: contrast(0) brightness(200);
       }
     }
     &:hover {
