@@ -51,3 +51,15 @@ export interface ServiceType {
     };
   };
 }
+
+export interface AboutUsSectionType {
+  title: string;
+  toptext: string;
+  bottext: string;
+  items?: {
+    [key: string]: {
+      num: string;
+      sub: string;
+    }
+  }
+}
