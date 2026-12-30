@@ -46,6 +46,29 @@
   }
 }
 
+.skeleton-about {
+  padding: 100px 300px;
+  .line {
+    height: 10px;
+    background-color: #d1d1d1;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 50px;
+    .brick {
+      flex-shrink: 0;
+      width: 120px;
+      height: 120px;
+      background-color: grey;
+      border-radius: 10px;
+    }
+  }
+}
+
 // Admin
 
 .skeleton-admin {
@@ -141,6 +164,18 @@
 
   .skeleton-team {
     padding: 100px 60px;
+  }
+
+  .skeleton-about {
+    padding: 100px 60px;
+    .row {
+      flex-wrap: wrap;
+      justify-content: center;
+      .brick {
+        width: 70px;
+        height: 70px;
+      }
+    }
   }
 
 }

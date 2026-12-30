@@ -86,3 +86,26 @@ export function SkeletonServices() {
     </div>
   )
 }
+
+export function SkeletonAbout() {
+  return (
+    <div className="skeleton skeleton-about">
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="line"></div>
+      <div className="row">
+        <div className="brick"></div>
+        <div className="brick"></div>
+        <div className="brick"></div>
+        <div className="brick"></div>
+      </div>
+    </div>
+  )
+}

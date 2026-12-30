@@ -6,13 +6,15 @@ import { TeamSection } from "@/sections/TeamSection";
 import { ServicesSection } from "@/sections/ServicesSection";
 import { OfficesSection } from "@/sections/OfficesSection";
 import { ContactsSection } from "@/sections/ContactsSection";
-import { SkeletonTeam, SkeletonServices } from "@/components/Skeletons";
+import { SkeletonTeam, SkeletonServices, SkeletonAbout } from "@/components/Skeletons";
 
 export default function Home() {
   return (
     <>
       <TopSection />
-      <AboutSection />
+      <Suspense fallback={<SkeletonAbout />}>
+        <AboutSection />
+      </Suspense>
       <Suspense fallback={<SkeletonTeam />}>
         <TeamSection />
       </Suspense>
